@@ -1,0 +1,20 @@
+{
+  "name": "clocktower-self-hosted",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "test:browser": "node qa/gameplay.mjs && node qa/special-gameplay.mjs && node qa/traveller-draft.mjs && node qa/seating.mjs && node qa/seat-handoff.mjs && node qa/reminder-hover.mjs && node qa/room-controls.mjs && node qa/advanced-voting.mjs",
+    "test:browser:beginners": "node qa/beginner-playthrough.mjs",
+    "test:browser:firefox": "node qa/firefox-gameplay.mjs",
+    "test:browser:roles": "node qa/role-workflows.mjs",
+    "test:browser:layout": "node qa/desktop-layout.mjs"
+  },
+  "dependencies": {
+    "livekit-client": "2.22.3",
+    "livekit-server-sdk": "2.19.2"
+  }
+}

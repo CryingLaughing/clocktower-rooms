@@ -1,0 +1,28 @@
+services:
+  clocktower:
+    build: .
+    init: true
+    restart: unless-stopped
+    environment:
+      ROOM_TTL_HOURS: "${ROOM_TTL_HOURS:-168}"
+      MAX_ROOMS: "${MAX_ROOMS:-40}"
+      TRUST_CLOUDFLARE_IP: "${TRUST_CLOUDFLARE_IP:-false}"
+      HOST_GAME_PASSWORD: "${HOST_GAME_PASSWORD:-}"
+      HOST_GAME_PASSWORD_REQUIRED: "${HOST_GAME_PASSWORD_REQUIRED:-false}"
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8080}:8080"
+    volumes:
+      - clocktower-data:/data
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+volumes:
+  clocktower-data:

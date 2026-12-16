@@ -1,0 +1,48 @@
+services:
+  clocktower:
+    depends_on:
+      livekit:
+        condition: service_healthy
+    environment:
+      LIVEKIT_URL: http://livekit:7880
+      LIVEKIT_API_KEY: "${LIVEKIT_API_KEY:?Set LIVEKIT_API_KEY in your local media environment file}"
+      LIVEKIT_API_SECRET: "${LIVEKIT_API_SECRET:?Set LIVEKIT_API_SECRET in your local media environment file}"
+
+  livekit:
+    image: livekit/livekit-server:v1.13.11
+    command: ["--bind", "0.0.0.0"]
+    init: true
+    restart: unless-stopped
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NODE_IP: "${LIVEKIT_NODE_IP:-127.0.0.1}"
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY:?Set LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET:?Set LIVEKIT_API_SECRET}"
+      LIVEKIT_CONFIG: |
+        port: 7880
+        audio:
+          active_level: 48
+          update_interval: 150
+        rtc:
+          tcp_port: 7881
+          udp_port: 7882
+          use_external_ip: false
+    ports:
+      - target: 7881
+        published: "7881"
+        protocol: tcp
+        host_ip: "${LIVEKIT_MEDIA_BIND:-127.0.0.1}"
+      - target: 7882
+        published: "7882"
+        protocol: udp
+        host_ip: "${LIVEKIT_MEDIA_BIND:-127.0.0.1}"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:7880/"]
+      interval: 5s
+      timeout: 3s
+      start_period: 15s
+      retries: 5

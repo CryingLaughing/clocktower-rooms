@@ -1,0 +1,100 @@
+name: Test Clocktower Rooms
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: gameplay
+            chrome: true
+          - suite: playthroughs
+            chrome: true
+          - suite: firefox-gameplay
+          - suite: chrome-media
+            chrome: true
+          - suite: firefox-media
+          - suite: parallel-night-calls
+            chrome: true
+    env:
+      HOST_PORT: 8797
+      LIVEKIT_API_KEY: clocktower-qa
+      LIVEKIT_API_SECRET: clocktower-loopback-only-test-secret
+      COMPOSE_PROJECT_NAME: clocktower-browser-test
+      TEST_SITE: http://127.0.0.1:8797
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install pinned Chrome for Testing
+        if: matrix.chrome
+        env:
+          CHROME_VERSION: '157.0.8103.78'
+        run: |
+          chrome_dir="$RUNNER_TEMP/clocktower-chrome"
+          mkdir -p "$chrome_dir"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://storage.googleapis.com/chrome-for-testing-public/$CHROME_VERSION/linux64/chrome-linux64.zip" \
+            -o "$chrome_dir/chrome.zip"
+          unzip -q "$chrome_dir/chrome.zip" -d "$chrome_dir"
+          chrome="$chrome_dir/chrome-linux64/chrome"
+          "$chrome" --version
+          # Install the matching sandbox helper from the same Chrome release.
+          chrome_sandbox=/usr/local/libexec/clocktower-chrome-sandbox
+          sudo install -D -o root -g root -m 4755 "$chrome_dir/chrome-linux64/chrome_sandbox" "$chrome_sandbox"
+          printf 'CHROMIUM_PATH=%s\nCHROME_DEVEL_SANDBOX=%s\n' "$chrome" "$chrome_sandbox" >> "$GITHUB_ENV"
+      - run: npm ci --ignore-scripts
+      - name: Run Node tests
+        if: matrix.suite == 'gameplay'
+        run: env -u LIVEKIT_API_KEY -u LIVEKIT_API_SECRET npm test
+      - name: Start a disposable game server
+        if: matrix.suite != 'firefox-gameplay'
+        run: docker compose -f compose.yaml -f compose.livekit.yaml -f qa/compose.yaml up -d --build --wait
+      - name: Run browser gameplay and seating checks
+        if: matrix.suite == 'gameplay'
+        run: npm run test:browser
+      - name: Run eight-player games and character workflows
+        if: matrix.suite == 'playthroughs'
+        run: |
+          npm run test:browser:beginners
+          npm run test:browser:roles
+      - name: Check Firefox gameplay
+        if: matrix.suite == 'firefox-gameplay'
+        run: npm run test:browser:firefox
+      - name: Check Chrome media settings
+        if: matrix.suite == 'chrome-media'
+        run: node qa/media-settings.mjs
+      - name: Check Firefox media
+        if: matrix.suite == 'firefox-media'
+        run: node qa/firefox-media.mjs
+      - name: Check parallel night calls
+        if: matrix.suite == 'parallel-night-calls'
+        run: node qa/parallel-night-calls.mjs
+      - name: Check Town Square at desktop sizes
+        if: matrix.suite == 'gameplay'
+        run: npm run test:browser:layout
+      - name: Show test service logs
+        if: failure() && matrix.suite != 'firefox-gameplay'
+        run: docker compose -f compose.yaml -f compose.livekit.yaml -f qa/compose.yaml logs --tail=100
+      - name: Save failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.suite }}-screenshots
+          path: qa-artifacts/
+          if-no-files-found: ignore
+      - name: Remove test services and data
+        if: always() && matrix.suite != 'firefox-gameplay'
+        run: docker compose -f compose.yaml -f compose.livekit.yaml -f qa/compose.yaml down --volumes

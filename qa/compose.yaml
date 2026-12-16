@@ -1,0 +1,16 @@
+services:
+  livekit:
+    environment:
+      NODE_IP: 127.0.0.1
+      LIVEKIT_CONFIG: |
+        port: 7880
+        audio:
+          active_level: 48
+          update_interval: 150
+        rtc:
+          tcp_port: 7891
+          udp_port: 7892
+          use_external_ip: false
+    ports: !override
+      - "127.0.0.1:7891:7891/tcp"
+      - "127.0.0.1:7892:7892/udp"

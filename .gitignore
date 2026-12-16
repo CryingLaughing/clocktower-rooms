@@ -1,0 +1,11 @@
+.env
+.env.*
+*.env
+!.env.example
+data/
+rooms-backup*.json
+catalog/
+compose.catalog.yaml
+compose.override.yaml
+node_modules/
+qa-artifacts/

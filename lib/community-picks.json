@@ -1,0 +1,142 @@
+{
+  "extension-cord": {
+    "scriptId": 42,
+    "version": "5.1.1",
+    "notes": [
+      "No Dashii is the only Demon. Track the nearest Townsfolk in each direction, skipping over other character types.",
+      "Plan for hidden Marionette setup and the Huntsman–Damsel setup change. Add Sentinel under Add NPCs only if you want to use it.",
+      "The script includes five optional Travellers: Bishop, Bone Collector, Bureaucrat, Butcher and Matron. Run Matron seating changes and voice restrictions by hand, and recheck who the No Dashii poisons after a move."
+    ]
+  },
+  "everyone-can-play": {
+    "scriptId": 1945,
+    "version": "1.0.2",
+    "notes": [
+      "Use ordinary setup counts, adjusting for Baron when in play. Resolve protection and deaths manually for Grandmother, Gambler, Fool, Monk and Devil’s Advocate."
+    ]
+  },
+  "the-minotaurs-labyrinth": {
+    "scriptId": 491,
+    "version": "3.0.0",
+    "notes": [
+      "Knaves requires two Storytellers. Add Knaves under Add NPCs and decide privately who lies and who tells the truth. For character ability information, players choose a Storyteller by name each time without knowing which one tells the truth. Both still answer rules questions truthfully. They can switch roles once per game at dusk."
+    ]
+  },
+  "the-grand-tor": {
+    "scriptId": 8885,
+    "version": "2.0.0",
+    "notes": [
+      "Start with Tor active. Players learn their character and alignment privately when they actually die. The Storyteller still handles character abilities and private information.",
+      "For Ogre, choose the friend in private and track the Ogre’s true alignment separately from the alignment shown to the Ogre."
+    ]
+  },
+  "pies-baking": {
+    "scriptId": 1774,
+    "version": "0.1.0",
+    "notes": [
+      "The published version is the author’s initial draft.",
+      "If using the Marionette, put them next to the Imp, deal the good character they think they are and privately tell the Imp which player is the Marionette.",
+      "If the Cannibal gains the Butler ability, privately tell them which ability they gained. They now choose a master and follow the Butler’s voting restriction."
+    ]
+  },
+  "onion-pies": {
+    "scriptId": 4008,
+    "version": "1.0.0",
+    "notes": [
+      "Run the Marionette setup privately next to the Imp. For Ogre, track the chosen friend and true alignment with a private reminder. The Ogre does not learn the resulting alignment."
+    ]
+  },
+  "boozling": {
+    "scriptId": 173,
+    "version": "9.0.0",
+    "notes": [
+      "Track the hidden Drunk and Marionette separately from the characters they see.",
+      "Before dealing, account for Outsider changes from Balloonist, Baron and Fang Gu. Include a Damsel if the Huntsman is in play."
+    ]
+  },
+  "half-of-the-108": {
+    "scriptId": 58,
+    "version": "1.0.1",
+    "notes": [
+      "For a Legion game, deal Legion to most players and handle the team briefing privately. A nomination that receives votes exclusively from evil players cannot put the nominee on the block."
+    ]
+  },
+  "poppyganda": {
+    "scriptId": 79,
+    "version": "3.0.0",
+    "notes": [
+      "With a functioning Poppy Grower, give the Demon bluffs without introducing the evil team. Send the introductions when the Poppy Grower’s ability calls for them.",
+      "If Legion is in play, deal a majority of Legion. Keep track of the alignment of the voters when resolving nominations."
+    ]
+  },
+  "xenophobia": {
+    "scriptId": 1727,
+    "version": "1.0.0",
+    "notes": [
+      "Fang Gu is the only Demon. Plan for the extra Outsider and handle the jump by changing the new Demon’s character and alignment.",
+      "Check the Magician–Marionette and Plague Doctor–Marionette jinxes before sending evil team information or making a new Marionette."
+    ]
+  },
+  "uncertain-death": {
+    "scriptId": 68,
+    "version": "1.0.1",
+    "notes": [
+      "Track Pukka’s poison into the next night, or the poisoned neighbours if using No Dashii. Set up the secret Lunatic and Marionette privately and check who should wake if an Exorcist chooses the Demon."
+    ]
+  },
+  "the-midnight-oasis": {
+    "scriptId": 104,
+    "version": "3.8.0",
+    "notes": [
+      "The script lists Sentinel and Spirit of Ivory. Add them through Add NPCs when using them.",
+      "For Al-Hadikhia, name each selected player publicly and collect their live-or-die choice in order. Resolve deaths and revivals manually. In an Atheist game, nominate the Storyteller and choose the winning team when resolving that execution."
+    ]
+  },
+  "a-lleech-of-distrust": {
+    "scriptId": 65,
+    "version": "2.1.1",
+    "notes": [
+      "If you use Sentinel, use it only at five players. Track the Lleech’s poisoned host and resolve their linked deaths. Under the Slayer jinx, a sober, healthy Slayer can kill the Lleech’s host."
+    ]
+  },
+  "strings-pulling": {
+    "scriptId": 840,
+    "version": "1.0.0",
+    "notes": [
+      "This is Trouble Brewing with Marionette. Put the Marionette next to the Imp, deal the good character they think they are and privately tell the Imp which player is the Marionette."
+    ]
+  },
+  "frankensteins-mayor": {
+    "scriptId": 6,
+    "version": "1.0.0",
+    "notes": [
+      "Sentinel is optional at five players. Use the fake execution control for a Zombuul who appears to die by execution. Count the still-living Zombuul for the Mayor’s win condition and track whether the Zombuul can attack that night."
+    ]
+  },
+  "gaslight-gatekeep-giggle": {
+    "scriptId": 3191,
+    "version": "1.0.0",
+    "notes": [
+      "The author recommends Sentinel with five players. Marionette is the sole Minion and Imp is the sole Demon. Leave the Marionette out of any Minion wake that would reveal their identity to them, including the Damsel wake.",
+      "If you deal multiple Village Idiots, choose one to be drunk and mark them privately."
+    ]
+  },
+  "dusk-in-the-house-of-the-damned": {
+    "scriptId": 181,
+    "version": "3.0.3",
+    "notes": [
+      "Use the current Magician–Legion jinx with separate groups. If Lil’ Monsta and the Poppy Grower are alive, ask the Minions one at a time who will babysit Lil’ Monsta.",
+      "With the Magician–Lil’ Monsta jinx, the Storyteller chooses the babysitter. Apply the Scarlet Woman transfer at five or more living players. Resolve the Wizard’s wish and the Heretic’s reversed outcome with the Storyteller controls.",
+      "The author recommends three optional rulings: the Cannibal is drunk after eating a drunk Village Idiot, the Magician does not register as Townsfolk to No Dashii’s ability, and the evil team learns each other that night if the Poppy Grower becomes drunk, poisoned or leaves play."
+    ]
+  },
+  "string-theory": {
+    "scriptId": 4806,
+    "version": "3.0.0",
+    "notes": [
+      "Add Toymaker to give evil their starting information in Teensyville. Track the Demon’s one required night without an attack.",
+      "Use the author’s guide to choose the Ojo’s bluffs. The guide may use the apparent character shown to the Drunk or Marionette, plus an Outsider bluff. Keep the Marionette next to the Ojo and disclose their identity to the Ojo in private."
+    ],
+    "guide": "https://docs.google.com/document/d/1UJDcFae7IkNsoi8DpwrS2bOh67sTVb6QhbMGKg8adLE/edit"
+  }
+}
